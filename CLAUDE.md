@@ -350,7 +350,6 @@ git push
 
 - **数据源**: sitemap.xml 应该基于 tools.json 生成，确保两者一致
 - **URL 数量**: 总 URL 数 = 1 (主页) + tools.json 中的工具数量
-- **域名**: 必须使用 `tools.realtime-ai.chat`，不能是 GitHub Pages 域名
 - **日期格式**: lastmod 使用 `YYYY-MM-DD` 格式 (ISO 8601)
 - **验证**: 提交前必须用 xmllint 验证 XML 格式
 
@@ -621,8 +620,6 @@ Progressive Web App 配置文件,允许用户将网站安装到设备主屏幕�
 - **Lint CI**: 每次 PR 自动运行 HTMLHint + Stylelint + ESLint
 - **Format Check**: CI 检查代码格式是否符合 Prettier 规范
 - **Tools Sync Check**: CI 检查 tools.json 与 index.html 是否同步
-- **Deploy CI**: 推送到 master 自动部署到 GitHub Pages
-- **多平台部署**: 同时部署到 GitHub Pages, Vercel, Netlify, Cloudflare Pages
 
 ## 提交前检查
 
@@ -722,11 +719,7 @@ const title = titleEl ? titleEl.textContent : '';
 
 **解决方案**:
 
-- GitHub Pages/Cloudflare 等平台有 CDN 缓存
 - 用户需要强制刷新（Ctrl+F5 / Cmd+Shift+R）或清除缓存
 - 部署后等待 1-2 分钟让 CDN 更新
 
 ## 相关文档
-
-- 灵感来源: [Useful patterns for building HTML tools](https://simonwillison.net/2025/Jan/13/useful-patterns-for-html-tools/)
-- 在线演示: https://chicogong.github.io/html-tools/

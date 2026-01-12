@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>终极汽车驾驶 - WebUtils</title>
+    <meta property="og:title" content="终极汽车驾驶 - WebUtils" />
+    <meta property="og:description" content="终极汽车驾驶：在线实用工具，免费在线使用，无需安装" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://tools.realtime-ai.chat/tools/game/car-driving.html" />
+    <meta property="og:site_name" content="WebUtils" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta name="description" content="终极汽车驾驶游戏，体验真实的驾驶乐趣" />
+    <meta name="keywords" content="汽车驾驶 游戏 car driving game" />
+    <meta name="author" content="WebUtils" />
+    <link rel="canonical" href="https://tools.realtime-ai.chat/tools/game/car-driving.html" />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg-deep: #0a0a0f;
+        --bg-surface: #12121a;
+        --bg-card: #1a1a24;
+        --bg-input: #0e0e14;
+        --text-primary: #e8e8ed;
+        --text-secondary: #8888a0;
+        --text-muted: #55556a;
+        --border-subtle: #2a2a3a;
+        --border-strong: #3a3a4a;
+        --accent-cyan: #00f5d4;
+        --accent-magenta: #f72585;
+        --accent-green: #10b981;
+        --accent-red: #f43f5e;
+        --accent-yellow: #fbbf24;
+        --accent-blue: #4cc9f0;
+        --accent-purple: #7b2cbf;
+        --radius-sm: 4px;
+        --radius-md: 8px;
+        --radius-lg: 12px;
+        --font-sans: "Space Grotesk", -apple-system, blinkmacsystemfont, "Segoe UI", roboto, sans-serif;
+        --font-mono: "JetBrains Mono", "Courier New", monospace;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      [data-theme="light"] {
+        --bg-deep: #fafafa;
+        --bg-surface: #fff;
+        --bg-card: #fff;
+        --bg-input: #f5f5f5;
+        --text-primary: #1a1a1a;
+        --text-secondary: #666;
+        --text-muted: #999;
+        --border-subtle: #e5e5e5;
+        --border-strong: #d5d5d5;
+        --accent-cyan: #00d4b8;
+        --accent-magenta: #e63975;
+        --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+      
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: var(--font-sans);
+        background: var(--bg-deep);
+        color: var(--text-primary);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+      .bg-grid {
+        position: fixed;
+        inset: 0;
+        background-image:
+          linear-gradient(rgba(77, 159, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(77, 159, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .container {
+        position: relative;
+        z-index: 1;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 2rem 1.5rem;
+      }
+      .theme-toggle {
+        position: fixed;
+        top: 1rem;
+        right: 1rem;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 1px solid var(--border-subtle);
+        background: var(--bg-card);
+        cursor: pointer;
+        font-size: 1.2rem;
+        z-index: 100;
+        transition: all 0.2s;
+      }
+      .theme-toggle:hover {
+        border-color: var(--accent-cyan);
+        transform: scale(1.1);
+      }
+      .breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.85rem;
+        padding: 8px 14px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+      }
+      .breadcrumb a {
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+      .breadcrumb a:hover {
+        color: var(--accent-cyan);
+      }
+      .breadcrumb-separator {
+        color: var(--text-muted);
+      }
+      h1 {
+        font-size: 2rem;
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        background: linear-gradient(135deg, var(--text-primary), var(--accent-purple));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-align: center;
+      }
+      .subtitle {
+        color: var(--text-secondary);
+        margin-bottom: 1.5rem;
+        text-align: center;
+      }
+      .game-container {
+        background: var(--bg-card);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-lg);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 600px;
+      }
+      #gameContainer {
+        width: 100%;
+        height: 100%;
+        max-width: 900px;
+        max-height: 600px;
+      }
+      .controls {
+        display: flex;
+        justify-content: center;
+        gap: 1rem;
+      }
+      .btn {
+        padding: 0.75rem 1.5rem;
+        border: none;
+        border-radius: var(--radius-sm);
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+        color: #000;
+      }
+      .btn-secondary {
+        background: var(--bg-card);
+        color: var(--text-primary);
+        border: 1px solid var(--border-subtle);
+      }
+      .btn:hover {
+        transform: translateY(-2px);
+      }
+      footer {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-subtle);
+        text-align: center;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+      footer a {
+        color: var(--accent-blue);
+        text-decoration: none;
+      }
+      
+      /* Game specific styles */
+      #gameCanvas {
+        width: 100%;
+        height: 100%;
+        border-radius: var(--radius-sm);
+      }
+      #loadingBlock {
+        text-align: center;
+        color: var(--text-primary);
+      }
+      #loadingBlock .logo {
+        max-width: 200px;
+        margin: 2rem auto;
+      }
+      #progressBar {
+        margin: 2rem auto;
+        width: 80%;
+        max-width: 500px;
+      }
+      #progressBar div {
+        margin: 0.5rem 0;
+      }
+      #emptyBar, #fullBar {
+        height: 10px;
+        border-radius: 5px;
+      }
+      #emptyBar {
+        background: var(--border-subtle);
+      }
+      #fullBar {
+        background: var(--accent-cyan);
+        width: 0%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bg-grid"></div>
+    <div class="container">
+      <button class="theme-toggle" onclick="toggleTheme()" title="切换主题">🌙</button>
+
+      <nav class="breadcrumb">
+        <a href="../../index.html">首页</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current">终极汽车驾驶</span>
+      </nav>
+
+      <h1>🚗 终极汽车驾驶</h1>
+      <p class="subtitle">体验真实的驾驶乐趣</p>
+
+      <div class="game-container">
+        <div id="gameContainer" class="webgl-content">
+          <canvas id="gameCanvas"></canvas>
+          <div id="loadingBlock">
+            <img class="logo" src="./2_0/Game_Source/TemplateData/img/Logo.png" alt="Logo"></img>
+            <span class="subtitle"><br></span>
+          
+            <div id="progressBar">
+              <div>LOADING ...</div>
+              <div class="centered">
+                <div id="emptyBar"></div>
+                <div id="fullBar"></div>
+              </div>
+            </div>
+            
+            <div id="warningBrowserBlock" style="display:none;">
+              <div class="warningBrowserText">
+              </div>
+              <div class="browserIcons">
+              </div>
+            </div>
+            <div id="warningMobileBlock" style="display:none;">
+              <div class="warningBrowserText">
+                Please note that Unity WebGL is not currently supported on mobiles.
+              </div>
+            </div>
+          </div>
+        
+          <div id="errorBrowserBlock" style="display:none;">
+            <img class="logo" src="./2_0/Game_Source/TemplateData/img/Logo.png" alt="Logo"></img>
+            <span class="subtitle">  <br></span>
+            
+            <div id="errorContent" style="display:none;">
+              <div class="errorBrowserText">
+              </div>
+              <div class="browserIcons">
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-primary" onclick="ToggleFullScreen()">全屏模式</button>
+      </div>
+
+      <footer>
+        <a href="https://github.com/nicexe/html-tools" target="_blank">GitHub</a>
+      </footer>
+    </div>
+
+    <script>
+      // Theme toggle functionality
+      function toggleTheme() {
+        const html = document.documentElement;
+        const currentTheme = html.getAttribute('data-theme') || 'dark';
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        html.setAttribute('data-theme', newTheme);
+        localStorage.setItem('theme', newTheme);
+        updateThemeIcon();
+      }
+
+      function updateThemeIcon() {
+        const toggle = document.querySelector('.theme-toggle');
+        const currentTheme = document.documentElement.getAttribute('data-theme') || 'dark';
+        toggle.textContent = currentTheme === 'dark' ? '🌞' : '🌙';
+      }
+
+      // Initialize theme
+      const savedTheme = localStorage.getItem('theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', savedTheme);
+      updateThemeIcon();
+      
+      // Game specific functionality
+      function ToggleFullScreen() {
+        var isInFullScreen = (document.fullscreenElement && document.fullscreenElement !== null) ||
+        (document.webkitFullscreenElement && document.webkitFullscreenElement !== null) ||
+        (document.msFullscreenElement && document.msFullscreenElement !== null);
+        
+        var element = document.getElementById("gameContainer");
+        
+        if (!isInFullScreen) {
+          if (element.webkitRequestFullscreen) {
+            element.webkitRequestFullscreen();
+          } else if (element.msRequestFullscreen) { 
+            element.msRequestFullscreen();
+          } else if (element.requestFullscreen) {
+            element.requestFullscreen();
+          } 
+        }
+        else {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+      }
+      
+      function CheckCompatibility()
+      {
+        if (!hasWebGL()){
+          document.getElementById("errorBrowserBlock").style.display = "inherit";
+        }
+        else if ( /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) )
+        {
+          document.getElementById("warningMobileBlock").style.display = "inherit";
+        }
+        else if (!isFirefox&&!isSafari&&!isChrome) {
+          document.getElementById("warningBrowserBlock").style.display = "inherit";
+        }
+      }
+      
+      function hasWebGL() {
+        var supported;
+        try {
+          var canvas = document.createElement('canvas');
+          supported = !! window.WebGLRenderingContext && (canvas.getContext('webgl') || canvas.getContext('experimental-webgl'));
+        } catch(e) { supported = false; }
+
+        try {
+          eval('let foo = 123;');
+        } catch (e) { supported = false; }
+        canvas = undefined;
+        return supported;
+      }
+
+      var isFirefox = typeof InstallTrigger !== 'undefined';
+      var isSafari = /constructor/i.test(window.HTMLElement) || (function (p) { return p.toString() === "[object SafariRemoteNotification]"; })(!window['safari'] || (typeof safari !== 'undefined' && safari.pushNotification));
+      
+      var isChromium = window.chrome;
+      var winNav = window.navigator;
+      var vendorName = winNav.vendor;
+      var isOpera = typeof window.opr !== "undefined";
+      var isIEedge = winNav.userAgent.indexOf("Edge") > -1;
+      var isIOSChrome = winNav.userAgent.match("CriOS");
+      var isChrome =  isIOSChrome || (isChromium !== null && typeof isChromium !== "undefined" && vendorName === "Google Inc." && isOpera === false && isIEedge === false);
+      
+      var buildUrl = "./2_0/Game_Source/Build";
+      var loaderUrl = buildUrl + "/Ultimate Car Driving.loader.js";
+      var config = {
+        dataUrl: buildUrl + "/Ultimate Car Driving.data",
+        frameworkUrl: buildUrl + "/Ultimate Car Driving.framework.js",
+        codeUrl: buildUrl + "/Ultimate Car Driving.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "tapjoyful",
+        productName: "Ultimate Car Driving",
+        productVersion: "1.0",
+      };
+
+      var container = document.querySelector("#gameContainer");
+      var canvas = document.querySelector("#gameCanvas");
+      var loadingBar = document.querySelector("#loadingBlock");
+      var progressBarFull = document.querySelector("#fullBar");
+      var progressBarEmpty = document.querySelector("#emptyBar");
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        container.className = "unity-mobile";
+        config.devicePixelRatio = 1;
+      }
+      CheckCompatibility();
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";	 
+          progressBarEmpty.style.width = (100 * (1 - progress)) + "%";
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>

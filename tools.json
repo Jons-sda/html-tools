@@ -1305,11 +1305,11 @@
     },
     "132": {
       "path": "tools/dev/github-actions-generator.html",
-      "name": "GitHub Actions 生成器",
+      "name": "Actions 生成器",
       "category": "dev",
-      "keywords": "github actions 生成器",
+      "keywords": "actions 生成器",
       "icon": "🔧",
-      "description": "GitHub Actions 生成器"
+      "description": "Actions 生成器"
     },
     "133": {
       "path": "tools/dev/gitignore-generator.html",
@@ -2249,11 +2249,11 @@
     },
     "250": {
       "path": "tools/generator/github-contrib.html",
-      "name": "GitHub 贡献图生成器",
+      "name": "贡献图生成器",
       "category": "generator",
-      "keywords": "github 贡献图生成器",
+      "keywords": "贡献图生成器",
       "icon": "🔧",
-      "description": "GitHub 贡献图生成器"
+      "description": "贡献图生成器"
     },
     "251": {
       "path": "tools/generator/gradient-card.html",
@@ -7278,6 +7278,14 @@
       "keywords": "word scramble",
       "icon": "🔧",
       "description": "Word Scramble"
+    },
+    "1024": {
+      "path": "tools/game/car-driving.html",
+      "name": "驾驶模拟器",
+      "category": "game",
+      "icon": "🚗",
+      "description": "模拟驾驶，测试技能和策略",
+      "keywords": "驾驶模拟器 car driving 模拟驾驶 技能测试"
     },
     "880": {
       "path": "tools/generator/barcode-generator.html",

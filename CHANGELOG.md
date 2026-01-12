@@ -151,7 +151,6 @@
 
 ### 基础设施
 
-- GitHub Actions CI/CD
 - 自动化 Release 工作流
 - Issue/PR 模板
 - 贡献指南 (CONTRIBUTING.md)
@@ -159,5 +158,3 @@
 - 多平台部署（Vercel、Cloudflare Pages）
 
 ---
-
-[在线体验](https://tools.realtime-ai.chat) | [GitHub](https://github.com/chicogong/html-tools)

@@ -5,6 +5,7 @@
   "type": "module",
   "private": true,
   "scripts": {
+    "dev": "serve -l 3000",
     "test": "node tests/tools-json.test.js",
     "lint": "npm run lint:html && npm run lint:css && npm run lint:js",
     "lint:html": "htmlhint \"**/*.html\" --ignore \"**/ByteDanceVerify.html,**/baidu_verify_*.html,**/js-playground.html,**/code-screenshot.html,**/wave-bg.html\"",
@@ -47,11 +48,6 @@
     "vanilla-js",
     "offline-first"
   ],
-  "author": "chicogong",
-  "license": "MIT",
-  "repository": {
-    "type": "git",
-    "url": "https://github.com/chicogong/html-tools.git"
-  },
-  "homepage": "https://chicogong.github.io/html-tools/"
+  "author": "WebUtils",
+  "license": "MIT"
 }
